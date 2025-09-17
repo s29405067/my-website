@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Funny Cat Video</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            text-align: center;
+            overflow: hidden;
+        }
+        #content {
+            z-index: 1;
+        }
+        #scare {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 100;
+        }
+        .timer {
+            font-size: 24px;
+            margin-top: 20px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div id="content">
+        <h2>Завантаження найсмішнішого відео з котами...</h2>
+        <p>Будь ласка, почекай декілька секунд.</p>
+        <div class="timer" id="timer">10</div>
+    </div>
+
+    <img id="scare" src="https://i.imgur.com/nuadLum.jpg" alt="Scary Jump Scare">
+    <audio id="scream" src="https://assets.mixkit.co/sfx/preview/mixkit-horror-laugh-583.mp3" preload="auto"></audio>
+
+    <script>
+        let count = 10;
+        const timerEl = document.getElementById('timer');
+        const scareImg = document.getElementById('scare');
+        const screamSound = document.getElementById('scream');
+
+        // Оновлюємо таймер
+        const countdown = setInterval(() => {
+            count--;
+            timerEl.textContent = count;
+            if (count <= 0) {
+                clearInterval(countdown);
+                activateScare();
+            }
+        }, 1000);
+
+        // Функція активації скримера
+        function activateScare() {
+            // Показуємо страшне зображення
+            scareImg.style.display = 'block';
+            // Відтворюємо страшний звук на повну гучність
+            screamSound.volume = 1.0;
+            screamSound.play();
+            
+            // Через 2 секунди все ховаємо і зупиняємо звук
+            setTimeout(() => {
+                scareImg.style.display = 'none';
+                screamSound.pause();
+                screamSound.currentTime = 0;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
